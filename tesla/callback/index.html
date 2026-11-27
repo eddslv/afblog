@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Tesla login – returning to app</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:1rem}
+  .box{max-width:420px;text-align:center}
+  a.btn{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;background:#10b981;color:#04120c;border-radius:10px;text-decoration:none;font-weight:600}
+  .err{color:#fca5a5}
+</style>
+</head>
+<body>
+<div class="box" id="box"><p>Returning to the app…</p></div>
+<script>
+(function () {
+  var PKG = "REPLACE_WITH_APP_PACKAGE_NAME";       // e.g. lv.rotech.teslacharge
+  var q = location.search;                           // ?code=...&state=...  or ?error=...
+  var p = new URLSearchParams(q);
+  var box = document.getElementById("box");
+
+  // Remove the code from the address bar and browser history immediately
+  history.replaceState(null, "", location.pathname);
+
+  if (p.get("error")) {
+    box.innerHTML = '<p class="err">Tesla login failed: ' +
+      (p.get("error_description") || p.get("error")).replace(/[<>&"]/g, "") +
+      '</p><p>Close this page and try again in the app.</p>';
+    return;
+  }
+  if (!p.get("code")) {
+    box.innerHTML = "<p>Nothing to do here. Start the login from the app.</p>";
+    return;
+  }
+
+  // Hand the code + state to the app (Android), without leaving the page if the app is missing
+  var intent = "intent://rotech.lv/tesla/callback" + q +
+               "#Intent;scheme=https;package=" + PKG + ";end";
+  box.innerHTML = '<p>Login successful.</p>' +
+    '<a class="btn" id="open" href="' + intent + '">Open the app</a>' +
+    '<p style="opacity:.6;font-size:.85rem;margin-top:1.5rem">If nothing happens, make sure the app is installed on this phone.</p>';
+  location.href = intent;   // try automatically; the button is the manual fallback
+})();
+</script>
+</body>
+</html>
