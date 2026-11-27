@@ -17,8 +17,9 @@
 <div class="box" id="box"><p>Returning to the app…</p></div>
 <script>
 (function () {
-  var PKG = "REPLACE_WITH_APP_PACKAGE_NAME";       // e.g. lv.rotech.teslacharge
-  var q = location.search;                           // ?code=...&state=...  or ?error=...
+  var PKG = "com.aistudio.ampwise.lvqkzm";
+  var FALLBACK = "https://rotech.lv/tesla/callback/?app=missing";
+  var q = location.search;
   var p = new URLSearchParams(q);
   var box = document.getElementById("box");
 
@@ -31,18 +32,24 @@
       '</p><p>Close this page and try again in the app.</p>';
     return;
   }
+  if (p.get("app") === "missing") {
+    box.innerHTML = '<p class="err">The app could not be opened.</p>' +
+      '<p>Install the latest app build (with the rotech.lv link handler), then log in again from the app.</p>';
+    return;
+  }
   if (!p.get("code")) {
     box.innerHTML = "<p>Nothing to do here. Start the login from the app.</p>";
     return;
   }
 
-  // Hand the code + state to the app (Android), without leaving the page if the app is missing
+  // Hand code + state to the app; never fall through to the Play Store
   var intent = "intent://rotech.lv/tesla/callback" + q +
-               "#Intent;scheme=https;package=" + PKG + ";end";
+               "#Intent;scheme=https;package=" + PKG +
+               ";S.browser_fallback_url=" + encodeURIComponent(FALLBACK) + ";end";
   box.innerHTML = '<p>Login successful.</p>' +
-    '<a class="btn" id="open" href="' + intent + '">Open the app</a>' +
+    '<a class="btn" href="' + intent + '">Open the app</a>' +
     '<p style="opacity:.6;font-size:.85rem;margin-top:1.5rem">If nothing happens, make sure the app is installed on this phone.</p>';
-  location.href = intent;   // try automatically; the button is the manual fallback
+  location.href = intent;
 })();
 </script>
 </body>
