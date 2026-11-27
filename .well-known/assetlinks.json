@@ -2,9 +2,9 @@
   "relation": ["delegate_permission/common.handle_all_urls"],
   "target": {
     "namespace": "android_app",
-    "package_name": "REPLACE_WITH_APP_PACKAGE_NAME",
+    "package_name": "com.aistudio.ampwise.lvqkzm",
     "sha256_cert_fingerprints": [
-      "REPLACE_WITH_SHA256_FINGERPRINT_LIKE_AA:BB:CC:..."
+      "6B:90:93:45:6E:60:6B:15:57:DC:4F:0A:A5:DC:E2:A8:EC:FF:15:98:49:AC:F4:12:72:BA:E9:DE:CC:40:8E:28"
     ]
   }
 }]
