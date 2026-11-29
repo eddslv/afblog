@@ -1,10 +1,15 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.aistudio.ampwise.lvqkzm",
-    "sha256_cert_fingerprints": [
-      "6B:90:93:45:6E:60:6B:15:57:DC:4F:0A:A5:DC:E2:A8:EC:FF:15:98:49:AC:F4:12:72:BA:E9:DE:CC:40:8E:28"
-    ]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.ampwise.lvqkzm",
+      "sha256_cert_fingerprints": [
+        "6B:90:93:45:6E:60:6B:15:57:DC:4F:0A:A5:DC:E2:A8:EC:FF:15:98:49:AC:F4:12:72:BA:E9:DE:CC:40:8E:28",
+        "FC:6C:BE:9F:3C:7F:DF:6E:BF:7C:A3:92:62:2E:D1:55:17:15:5E:EC:A6:38:27:D5:81:A3:D1:37:1D:49:8F:A3"
+      ]
+    }
   }
-}]
+]
